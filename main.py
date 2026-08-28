@@ -1,6 +1,6 @@
 from fastapi import FastAPI 
 import sqlite3  
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 
 
 app = FastAPI(title = 'User Registration' )
@@ -20,7 +20,7 @@ con.close()
 
 class userdetails(BaseModel):
     name:str
-    email:str
+    email: EmailStr
     password:str
 
 @app.post("/Register")
